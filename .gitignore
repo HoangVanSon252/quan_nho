@@ -1,0 +1,58 @@
+# Bí mật: không bao giờ đưa lên Git
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+kubeconfig*
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Node / NestJS
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Terraform: state và tfvars có thể chứa mật khẩu
+# Giữ lại .terraform.lock.hcl trong Git
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+*.tfplan
+
+# Ansible
+*.retry
+.vault_pass*
+
+# Dữ liệu sao lưu và gói tin bắt được trong lab
+*.dump
+*.sql.gz
+*.pcap
+*.pcapng
+
+# Log và file tạm
+*.log
+*.tmp
+
+# Hệ điều hành và trình soạn thảo
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
