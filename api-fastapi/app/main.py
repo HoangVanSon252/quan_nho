@@ -1,7 +1,10 @@
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, status
 from app.schemas.menu import MenuItemIn, MenuItemOut
+from app.repositories.menu import MenuRepository
+from app.services.menu import MenuService, DuplicateNameError
 app = FastAPI()
-menu = []
+repo = MenuRepository()
+service = MenuService(repo=repo)
 
 
 @app.get("/healthz")
@@ -13,22 +16,21 @@ def test():
 
 @app.get("/menu")
 def list_menu():
-    return menu
+    return repo.get_all()
 
 
 @app.post("/menu", status_code=201)
 def add_item(item: MenuItemIn):
-    new_item = MenuItemOut(id=len(menu) + 1, name=item.name, price=item.price)
-    for m in menu:
-        if m.name == item.name:
-            raise HTTPException(status_code=409, detail="Món đã có")
-    menu.append(new_item)
-    return new_item
+    try:
+        return service.add(item)
+    except DuplicateNameError:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT, detail="Món đã có")
 
 
 @app.get("/menu/{item_id}")
 def get_item(item_id: int):
-    for m in menu:
-        if item_id == m.id:
-            return m
-    raise HTTPException(status_code=404, detail="Không tìm thấy món")
+    m = repo.get_by_id(item_id)
+    if m is None:
+        raise HTTPException(status_code=404, detail="Không tìm thấy món")
+    return m
