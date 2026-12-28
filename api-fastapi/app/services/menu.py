@@ -17,3 +17,9 @@ class MenuService:
             id=len(self.repo.get_all()) + 1, name=item.name, price=item.price)
         self.repo.add(new_item)
         return new_item
+
+    def get_all(self):
+        return self.repo.get_all()
+
+    def get_by_id(self, item_id):
+        return self.repo.get_by_id(item_id)
